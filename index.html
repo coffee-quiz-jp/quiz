@@ -60,16 +60,17 @@
         crossorigin="anonymous"></script>
 <script>
 (function () {
-  var BUILD = "520";                       // 中身を更新したら大きくする（sw.js の CACHE も揃える）
+  var BUILD = "523";                       // 中身を更新したら大きくする（sw.js の CACHE も揃える）
   window.__BUILD = BUILD;                 // アプリ内のフッターに出す（古い版を掴んでいないか確認用）
   window.__BATTLE_API = "https://bp-battle.blackapron1996.workers.dev";   // バリスタバトルのサーバー（battle-worker）。デプロイ後の URL に置き換える
 
-  /* テーマ（茶／緑）に合わせて、アプリの外側（ステータスバー・safe-area・オーバースクロール域）も塗る。
-     緑テーマは背景が明るいので、black-translucent のままだと白文字のステータスバーが読めなくなる */
+  /* テーマ（茶／緑／グレー）に合わせて、アプリの外側（ステータスバー・safe-area・オーバースクロール域）も塗る。
+     緑・グレーのテーマは背景が明るいので、black-translucent のままだと白文字のステータスバーが読めなくなる。
+     グレー（v187、TEAVANA のエプロン）の地は茶色の木の壁。色は app.jsx の .bp-root.bp-gray と同じ */
   window.__applyShellTheme = function (t) {
-    var green = t === "green";
-    var bg = green ? "#f2f7f4" : "#1c130b";
-    var fg = green ? "#1e3932" : "#f3e9d9";
+    var green = t === "green", gray = t === "gray", light = green || gray;
+    var bg = green ? "#f2f7f4" : gray ? "#cb9a6c" : "#1c130b";
+    var fg = green ? "#1e3932" : gray ? "#21140a" : "#f3e9d9";
     try {
       document.documentElement.style.background = bg;
       if (document.body) { document.body.style.background = bg; document.body.style.color = fg; }
@@ -77,17 +78,17 @@
       if (boot) { boot.style.background = bg; boot.style.color = fg; }
       // 起動画面（#boot）の文字色。緑の明るい背景では茶テーマ用の金色・薄茶が読めない（比1.5〜2.9）
       var rs = document.documentElement.style;
-      rs.setProperty("--boot-eye", green ? "#1e5c41" : "#c9954e");
-      rs.setProperty("--boot-sub", green ? "#4a6b5f" : "#a98d6a");
-      rs.setProperty("--boot-err", green ? "#b4482e" : "#e08b6d");
-      rs.setProperty("--boot-fg",  green ? "#1e3932" : "#e6c98d");
+      rs.setProperty("--boot-eye", green ? "#1e5c41" : gray ? "#35393c" : "#c9954e");
+      rs.setProperty("--boot-sub", green ? "#4a6b5f" : gray ? "#33220f" : "#a98d6a");
+      rs.setProperty("--boot-err", green ? "#b4482e" : gray ? "#681f1a" : "#e08b6d");
+      rs.setProperty("--boot-fg",  green ? "#1e3932" : gray ? "#21140a" : "#e6c98d");
       var tc = document.querySelector('meta[name="theme-color"]');
       if (tc) tc.setAttribute("content", bg);
       var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-      if (sb) sb.setAttribute("content", green ? "default" : "black-translucent");
+      if (sb) sb.setAttribute("content", light ? "default" : "black-translucent");
     } catch (e) {}
   };
-  try { window.__applyShellTheme(localStorage.getItem("bp-theme") === "green" ? "green" : "brown"); } catch (e) {}
+  try { var t0 = localStorage.getItem("bp-theme"); window.__applyShellTheme(t0 === "green" || t0 === "gray" ? t0 : "brown"); } catch (e) {}
   var KKEY  = "bp_key_v1";                // 解錠済みの鍵（この端末のみ）
   var CPRE  = "bp_compiled_";             // 変換済みコードのキャッシュ（中身のハッシュで管理）
   var ITER  = 310000;
