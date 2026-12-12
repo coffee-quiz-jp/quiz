@@ -60,16 +60,16 @@
         crossorigin="anonymous"></script>
 <script>
 (function () {
-  var BUILD = "523";                       // 中身を更新したら大きくする（sw.js の CACHE も揃える）
+  var BUILD = "526";                       // 中身を更新したら大きくする（sw.js の CACHE も揃える）
   window.__BUILD = BUILD;                 // アプリ内のフッターに出す（古い版を掴んでいないか確認用）
   window.__BATTLE_API = "https://bp-battle.blackapron1996.workers.dev";   // バリスタバトルのサーバー（battle-worker）。デプロイ後の URL に置き換える
 
   /* テーマ（茶／緑／グレー）に合わせて、アプリの外側（ステータスバー・safe-area・オーバースクロール域）も塗る。
      緑・グレーのテーマは背景が明るいので、black-translucent のままだと白文字のステータスバーが読めなくなる。
-     グレー（v187、TEAVANA のエプロン）の地は茶色の木の壁。色は app.jsx の .bp-root.bp-gray と同じ */
+     グレー（v187、TEAVANA のエプロン）の地はエプロンのグレー（v188 で茶色と入れ替えた）。色は app.jsx の .bp-root.bp-gray と同じ */
   window.__applyShellTheme = function (t) {
     var green = t === "green", gray = t === "gray", light = green || gray;
-    var bg = green ? "#f2f7f4" : gray ? "#cb9a6c" : "#1c130b";
+    var bg = green ? "#f2f7f4" : gray ? "#afb3b6" : "#1c130b";
     var fg = green ? "#1e3932" : gray ? "#21140a" : "#f3e9d9";
     try {
       document.documentElement.style.background = bg;
@@ -78,9 +78,9 @@
       if (boot) { boot.style.background = bg; boot.style.color = fg; }
       // 起動画面（#boot）の文字色。緑の明るい背景では茶テーマ用の金色・薄茶が読めない（比1.5〜2.9）
       var rs = document.documentElement.style;
-      rs.setProperty("--boot-eye", green ? "#1e5c41" : gray ? "#35393c" : "#c9954e");
+      rs.setProperty("--boot-eye", green ? "#1e5c41" : gray ? "#5b3d25" : "#c9954e");
       rs.setProperty("--boot-sub", green ? "#4a6b5f" : gray ? "#33220f" : "#a98d6a");
-      rs.setProperty("--boot-err", green ? "#b4482e" : gray ? "#681f1a" : "#e08b6d");
+      rs.setProperty("--boot-err", green ? "#b4482e" : gray ? "#7c251f" : "#e08b6d");
       rs.setProperty("--boot-fg",  green ? "#1e3932" : gray ? "#21140a" : "#e6c98d");
       var tc = document.querySelector('meta[name="theme-color"]');
       if (tc) tc.setAttribute("content", bg);
